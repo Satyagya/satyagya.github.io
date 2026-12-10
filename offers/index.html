@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixed-price work: Prometheus audit and read-only MCP server</title>
+<meta name="description" content="Two fixed-price offers: a Prometheus cost and cardinality audit, and a read-only MCP server for your API in 5 days.">
+<style>
+  :root {
+    --bg: #fbfaf7; --fg: #1b1d21; --muted: #5b6270; --line: #e3e0d8;
+    --card: #ffffff; --accent: #1f5f8b; --tag: #eef3f7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14161a; --fg: #e8e9eb; --muted: #9aa1ad; --line: #2a2e35;
+      --card: #1b1e23; --accent: #7fb6dd; --tag: #1f2a33;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+    font: 16px/1.6 ui-sans-serif, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 56px 16px 80px; }
+  h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 8px; letter-spacing: -0.01em; }
+  h2 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--muted); margin: 56px 0 16px; font-weight: 600; }
+  h3 { font-size: 1.1rem; margin: 0 0 6px; }
+  p { margin: 0 0 12px; }
+  a { color: var(--accent); }
+  .lede { font-size: 1.15rem; color: var(--muted); max-width: 60ch; }
+  .links { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 16px; font-weight: 500; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+    padding: 20px; margin-bottom: 14px; }
+  .nums { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 10px 0 4px;
+    font-variant-numeric: tabular-nums; }
+  .nums b { font-size: 1.05rem; }
+  .nums span { color: var(--muted); font-size: 0.9rem; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .tags span { background: var(--tag); border-radius: 4px; padding: 2px 8px; font-size: 0.8rem; }
+  .ask { background: #fff3c4; color: #5a4500; padding: 0 4px; border-radius: 3px; font-size: 0.9em; }
+  @media (prefers-color-scheme: dark) { .ask { background: #4a3d0a; color: #ffe7a0; } }
+  ul.plain { padding-left: 18px; margin: 0; }
+  footer { margin-top: 64px; color: var(--muted); font-size: 0.9rem; }
+
+  pre { background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+    padding: 14px 16px; overflow-x: auto; font-size: 0.85rem; line-height: 1.5; margin: 0 0 16px; }
+  code { font: 0.9em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  p code, li code { background: var(--tag); padding: 1px 4px; border-radius: 3px; }
+  article h2 { font-size: 1.35rem; text-transform: none; letter-spacing: 0; color: var(--fg); margin: 44px 0 12px; }
+  article ul { padding-left: 20px; margin: 0 0 14px; }
+  article li { margin-bottom: 4px; }
+  .meta { color: var(--muted); font-size: 0.95rem; }
+  .back { font-size: 0.9rem; }
+  hr { border: 0; border-top: 1px solid var(--line); margin: 40px 0 20px; }
+  .offer { border-left: 3px solid var(--accent); }
+  .price { font-size: 1.2rem; font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+<article>
+<p class="meta"><a href="../">&larr; Satyagya Parashar, portfolio</a></p>
+<h1>Fixed-price work</h1>
+<p>Two small, fixed-price jobs with a clear end. You know the price and the deliverables before we start. Both are read-only on your systems: I look, I do not change anything in production.</p>
+<p class="meta">By Satyagya Parashar, backend and platform engineer (Go, Prometheus, MySQL, Kubernetes, Google Cloud).</p>
+<div class="card offer">
+<h3 style="font-size:1.35rem">Prometheus cost and cardinality audit</h3>
+<p><b>Price:</b> $450 (intro price while I build reviews). <b>Time:</b> 3 working days from access.</p>
+<p><b>Who it is for.</b> Teams whose Prometheus (or hosted Prometheus bill) keeps growing, who see memory pressure or slow queries, and who are not sure which metrics and labels are to blame.</p>
+<p><b>What you get.</b></p>
+<ul><li>The top cardinality offenders: the metrics, labels and label pairs that create the most series, with each one's share of the total. I use the <code>report</code> command from my open-source <a href="https://github.com/Satyagya/prometheus-mcp">prometheus-mcp</a> as a starting point, then look at the scrape configs and rules behind the numbers.</li><li>For each big offender: why it is big (for example an ID or URL path in a label) and a concrete fix: drop or relabel rules, a recording rule, or a change in the code that emits the metric.</li><li>A check of which offenders are actually used in your dashboards and alerts, so nothing you depend on is cut by mistake.</li><li>An estimate of how many series each fix removes.</li><li>A short written report and a 30-minute call to walk through it.</li></ul>
+<p><b>What I need from you.</b></p>
+<ul><li>Read-only access to Prometheus (URL and a read-only token), or the output of <code>prometheus-mcp report</code> and <code>/api/v1/status/tsdb</code> if you would rather run it yourself.</li><li>Your scrape configs and recording and alerting rules.</li><li>The dashboards and alerts that matter to your team.</li><li>If you use a hosted service, your current bill or series count, so the estimate can be in your units.</li></ul>
+<p><b>Not included.</b> Applying the changes in production. I can do that as a separate job if you want.</p>
+</div>
+<div class="card offer">
+<h3 style="font-size:1.35rem">Read-only MCP server for your API, 5 days</h3>
+<p><b>Price:</b> $600 (intro price while I build reviews). <b>Time:</b> 5 working days from access.</p>
+<p><b>Who it is for.</b> Teams that want Claude, Cursor or another AI assistant to answer questions from an API or service they already have (orders, tickets, metrics, internal admin data), without giving the model a way to break anything.</p>
+<p><b>What you get.</b></p>
+<ul><li>An MCP (Model Context Protocol) server for one API you already have, with up to 8 read-only tools.</li><li>Safe by design: the client can only send read requests, and only to the endpoints you agree to. Answers are capped in size, and errors come back in plain words the model can act on.</li><li>Tests through a real MCP client, not just unit tests.</li><li>A Docker image.</li><li>Setup for Claude Desktop and Claude Code, and a README with every step.</li><li>The source code in your repository. You own it.</li></ul>
+<p>This is the same approach as my open-source <a href="https://github.com/Satyagya/prometheus-mcp">prometheus-mcp</a> server.</p>
+<p><b>What I need from you.</b></p>
+<ul><li>API docs (an OpenAPI file is ideal) and a test or staging environment.</li><li>A read-only API key or token for that environment.</li><li>A list of the questions you want the assistant to answer. This decides which tools get built.</li></ul>
+<p><b>Not included.</b> Write actions (creating or changing data), auth flows such as OAuth, and hosting. I can quote these separately.</p>
+</div>
+<h2>How it works</h2>
+<ol><li>Message me on LinkedIn with a line about your setup.</li><li>We agree the scope in writing, then you give access.</li><li>I deliver in the days above. You pay 50% up front and 50% on delivery.</li></ol>
+<p><a href="https://linkedin.com/in/satyagya">Message me on LinkedIn</a></p>
+</article>
+</main>
+</body>
+</html>
