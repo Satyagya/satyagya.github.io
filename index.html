@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Satyagya Parashar, freelance backend engineer: Go, Prometheus, MySQL, MCP servers</title>
-<meta name="description" content="Freelance backend and platform engineer in Bengaluru. I fix slow MySQL, cut Prometheus cost, and build read-only MCP servers and AI agents that ask before they act.">
+<title>Satyagya Parashar, backend and platform engineer: Go, Prometheus, MySQL, MCP servers</title>
+<meta name="description" content="Backend and platform engineer in Bengaluru, open to full-time lead roles and freelance work. I fix slow MySQL, cut Prometheus cost, and build read-only MCP servers and AI agents that ask before they act.">
 <link rel="canonical" href="https://satyagya.github.io/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://satyagya.github.io/">
 <meta property="og:title" content="Satyagya Parashar: ride the graph"><meta property="og:description" content="A backend engineer's portfolio you ride through. The road is a live metrics graph.">
@@ -22,14 +22,15 @@
 
 <header class="bar">
   <a class="name" href="#top">Satyagya Parashar</a>
-  <nav aria-label="Main"><a href="offers/">Prices</a><a href="https://github.com/Satyagya">GitHub</a><a href="https://linkedin.com/in/satyagya">LinkedIn</a></nav>
+  <nav aria-label="Main"><a href="offers/">Prices</a><a href="resume/Satyagya-Parashar-Resume.pdf">Resume</a><a href="https://github.com/Satyagya">GitHub</a><a href="https://linkedin.com/in/satyagya">LinkedIn</a></nav>
 </header>
 
 <main>
 <section class="hero" id="top" data-from="0" data-to="30">
   <h1>It is <span class="nw">3 am</span> and a graph just went up.</h1>
-  <p>I am Satyagya, a freelance backend engineer. I ride up that graph, find what broke and bring it back down. Go, Prometheus, MySQL, Kubernetes, and AI agents that ask before they act.</p>
-  <p class="cta"><a class="btn" href="https://linkedin.com/in/satyagya">Message me on LinkedIn</a><a class="btn quiet" href="offers/">See fixed prices</a></p>
+  <p>I am Satyagya, a backend and platform engineer. I ride up that graph, find what broke and bring it back down. Go, Prometheus, MySQL, Kubernetes, and AI agents that ask before they act.</p>
+  <p class="open">Open to full-time senior and lead roles, and to freelance work.</p>
+  <p class="cta"><a class="btn" href="https://linkedin.com/in/satyagya">Message me on LinkedIn</a><a class="btn quiet" href="resume/Satyagya-Parashar-Resume.pdf">Download resume</a><a class="btn quiet" href="offers/">See fixed prices</a></p>
   <p class="hint">The road is a graph. Scroll to ride it.</p>
 </section>
 
@@ -42,6 +43,12 @@
   </div>
 </section>
 
+<section class="stop r career" id="career" data-from="86" data-to="110" aria-labelledby="h-career">
+  <div class="board">
+    <div class="face"><h2 id="h-career">The road so far</h2><ol class="tl"><li><b>2021</b><span><strong>Engati</strong>, Software Engineer. Built real-time search suggestions in Java and Meilisearch, still used by Engati and PhysicsWallah, with 30% faster responses. Designed the Shopify webhook pipeline in Spring Boot and Kafka.</span></li><li><b>2023</b><span><strong>Flipkart</strong> (via Recro), SDE. Moved the company-wide metrics platform from OpenTSDB to Prometheus, about 30,000 Grafana dashboards with my own Go tool. Led the Grafana 8 to 11 upgrade and handled Big Billion Day scale.</span></li><li><b>2025</b><span><strong>NTUC First Campus</strong> (via Nityo), Senior Software Engineer. Took the platform from a Go monolith to microservices on GKE, with zero-downtime schema and data migrations across 170+ centres.</span></li><li><b>2026</b><span>Promoted to <strong>Lead Software Engineer</strong>. I lead a squad of 10 across backend, frontend, QA and data, own the monthly release to 170+ centres, and run the disaster recovery drill.</span></li></ol><p class="edu">B.Tech in Information Technology, SRM Institute of Science and Technology, 9.3 CGPA.</p><p class="go"><a href="resume/Satyagya-Parashar-Resume.pdf">Download my resume (PDF)</a></p></div>
+    
+  </div>
+</section>
 <section class="stop l " id="database" data-from="120" data-to="268" aria-labelledby="h-database">
   <div class="board">
     <div class="face"><h2 id="h-database">The graph went up</h2><p>At NTUC First Campus, a preschool operator with 170+ centres in Singapore, a read replica sat at 100% CPU for 18 minutes. I traced it to one pod that loaded a list, then ran one query per item.</p><p class="scene">The red cloud beside the road is that burst. <span class="qn">Every dot is one query, and all 288,202 are there.</span></p><p>A different query was slow for a simpler reason: it had no useful index. One composite index took it from 151 ms to 0.02 ms.</p><p class="go"><a href="#ask">Ask how the failover math worked</a></p></div>
@@ -121,7 +128,7 @@
 </section>
 <section class="stop r pic" id="formverse" data-from="1046" data-to="1088" aria-labelledby="h-formverse">
   <div class="board">
-    <div class="face"><h2 id="h-formverse">FormVerse turns a photo into a 3D model</h2><p>A team product: give it text or an image and get a 3D model you can edit, export and sell. I worked on the Studio, the AI CAD editor, the admin tools, the credits system and model export to GLB, STL, OBJ and PLY.</p><p class="go"><a href="https://formverse.design">Open formverse.design</a></p></div>
+    <div class="face"><h2 id="h-formverse">FormVerse turns a photo into a 3D model</h2><p>A team product: give it text or an image and get a 3D model you can edit, export and sell. I worked on the Studio, the AI CAD editor, the admin tools, the credits system and model export to GLB, STL, OBJ and PLY.</p><p><button class="btn btn-sm look-go" type="button">Spin the 3D model</button></p><p class="go"><a href="https://formverse.design">Open formverse.design</a></p></div>
     <img class="shot" src="img/formverse.webp" alt="FormVerse studio showing a generated 3D character with export options" width="893" height="702" loading="lazy">
   </div>
 </section>
@@ -140,16 +147,18 @@
 
 <section class="end" id="contact" data-from="1226" data-to="1240" aria-labelledby="h-contact">
   <h2 id="h-contact">Morning. The graph is flat.</h2>
-  <p>Tell me what is slow, noisy or scary. I work remotely from Bengaluru, with hours that cover Europe and the US.</p>
-  <p class="cta"><a class="btn" href="https://linkedin.com/in/satyagya">Message me on LinkedIn</a></p>
+  <p>Tell me what is slow, noisy or scary. I work remotely from Bengaluru, with hours that cover Europe and the US. Hiring full-time? I am open to senior and lead backend or platform roles.</p>
+  <p class="cta"><a class="btn" href="https://linkedin.com/in/satyagya">Message me on LinkedIn</a><a class="btn quiet" href="resume/Satyagya-Parashar-Resume.pdf">Download resume</a></p>
   <ul class="prices"><li><a href="offers/"><b>$450</b> Prometheus cost audit, 3 days</a></li><li><a href="offers/"><b>$600</b> Read-only MCP server, 5 days</a></li></ul>
   <footer><a href="https://github.com/Satyagya/satyagya.github.io">How this page was built</a><span>No trackers, no cookies</span></footer>
 </section>
 </main>
 
 <nav class="route" aria-label="Stops on the road"><svg viewBox="0 0 1240 60" preserveAspectRatio="none" aria-hidden="true"><path class="rt"/><path class="rd"/></svg><i class="me-dot" aria-hidden="true"></i>
-<a href="#top" style="left:0.97%"><span>Start</span></a><a href="#database" style="left:16.53%"><span>Database</span></a><a href="#dashboards" style="left:33.06%"><span>Dashboards</span></a><a href="#kafka" style="left:46.77%"><span>Pub/Sub</span></a><a href="#prometheus-mcp" style="left:57.66%"><span>MCP</span></a><a href="#agentloop" style="left:66.94%"><span>Agents</span></a><a href="#go-mysql-driver-boundaries" style="left:75.81%"><span>Midnight</span></a><a href="#jarvis" style="left:86.29%"><span>Products</span></a><a href="#contact" style="left:99.84%"><span>Hire me</span></a></nav>
+<a href="#top" style="left:0.97%"><span>Start</span></a><a href="#career" style="left:7.90%"><span>Career</span></a><a href="#database" style="left:16.53%"><span>Database</span></a><a href="#dashboards" style="left:33.06%"><span>Dashboards</span></a><a href="#kafka" style="left:46.77%"><span>Pub/Sub</span></a><a href="#prometheus-mcp" style="left:57.66%"><span>MCP</span></a><a href="#agentloop" style="left:66.94%"><span>Agents</span></a><a href="#go-mysql-driver-boundaries" style="left:75.81%"><span>Midnight</span></a><a href="#jarvis" style="left:86.29%"><span>Products</span></a><a href="#contact" style="left:99.84%"><span>Hire me</span></a></nav>
 
+<button class="look-btn" type="button" aria-pressed="false">Look around</button>
+<p class="look-tip" aria-live="polite"></p>
 <button class="ask-btn" type="button" aria-expanded="false" aria-controls="ask">Ask about me</button>
 <aside id="ask" hidden aria-label="Ask about Satyagya">
   <div class="ask-top"><b>Ask about me</b><button type="button" class="ask-x" aria-label="Close">Close</button></div>

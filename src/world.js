@@ -225,7 +225,8 @@ export function start(canvas, opt = {}) {
   beam.rotation.x = Math.PI / 2 - .07; beam.position.set(0, .75, -8.3); bike.add(beam);
 
   let W = 0, HH = 0, d = opt.d || 0, target = d, side = 1, sideT = 1, t = 0, last = 0, lx = X(d), mx = 0, my = 0, cmx = 0, cmy = 0, running = true, lean = 0, slow = 0, thin = false, dpr = Math.min(devicePixelRatio || 1, small ? 1.5 : 1.8);
-  const look = new Vector3(), cp = new Vector3(), c1 = new Color();
+  const look = new Vector3(), cp = new Vector3(), c1 = new Color(), base = new Vector3(), fx = new Vector3(), fxT = new Vector3(), op = new Vector3();
+  let orbOn = false, orb = 0, yaw = 0, pitch = .22, dist = 12, distT = 12;
   function size() { W = innerWidth; HH = innerHeight; renderer.setPixelRatio(dpr); renderer.setSize(W, HH, false); cam.aspect = W / HH; cam.fov = W < HH ? 66 : 52; qU.px.value = dpr; cam.updateProjectionMatrix(); }
   addEventListener('resize', size); size();
   addEventListener('pointermove', e => { mx = e.clientX / W * 2 - 1; my = e.clientY / HH * 2 - 1; }, { passive: true });
@@ -252,13 +253,20 @@ export function start(canvas, opt = {}) {
     // events on the road
     qU.burst.value = ss(120, 215, d); qU.calm.value = ss(272, 300, d); swarm.visible = d < 345; repMat.emissiveIntensity = 1.4 * ss(170, 230, d) * (1 - ss(272, 296, d)) * (.75 + .25 * Math.sin(t * 9)); pod.rotation.y = t * .7; pod.rotation.x = t * .3;
     dU.front.value = d + 26; dash.visible = d > 190 && d < 520;
-    core.rotation.y = t * .5; workers.forEach((w, j) => { const a = t * (.5 + j * .07) + j * 1.05; w.position.set(Math.cos(a) * 4.4, Math.sin(a * 1.4 + j) * 1.7, Math.sin(a) * 4.4); });
-    fv.rotation.y = t * .35; clip.constant = fv.position.y - 4.4 + 8.8 * ss(1010, 1075, d);
+    core.rotation.y += dt * .5 * (1 - orb); workers.forEach((w, j) => { const a = t * (.5 + j * .07) + j * 1.05; w.position.set(Math.cos(a) * 4.4, Math.sin(a * 1.4 + j) * 1.7, Math.sin(a) * 4.4); });
+    fv.rotation.y += dt * .35 * (1 - orb); clip.constant = fv.position.y - 4.4 + 8.8 * ss(1010, 1075, d);
 
     // camera
     cmx += (mx - cmx) * .05; cmy += (my - cmy) * .05; side += (sideT - side) * (1 - Math.exp(-dt * 3)); const back = W < HH ? 9.4 : 6.9, boost = clamp(v / 90, 0, 1);
-    cp.set(mix(X(d - back), bike.position.x, .55) + cmx * 1.3 + side * .9, Math.max(H(d - back), H(d) - 3) + 3.25 - cmy * .7 + 1.2 * hot, -(d - back - boost * 2)); lx = X(d + 13); cam.position.lerp(cp, force ? 1 : 1 - Math.exp(-dt * 9)); { const gap = cam.position.distanceTo(cp); if (gap > 2.2) cam.position.lerp(cp, 1 - 2.2 / gap); } look.set(mix(lx, bike.position.x, .4), H(d + 11) * .7 + H(d) * .3 + 2.1, -d - 12); cam.lookAt(look); cam.rotateZ(lean * .12); sky.position.copy(cam.position);
-    const wide = W > 980; cam.setViewOffset(W, HH, wide ? -side * W * .2 : 0, wide ? 0 : HH * mix(mix(-.2, .1, ss(24, 50, d)), -.16, ss(1205, 1236, d)), W, HH);
+    cp.set(mix(X(d - back), bike.position.x, .55) + cmx * 1.3 + side * .9, Math.max(H(d - back), H(d) - 3) + 3.25 - cmy * .7 + 1.2 * hot, -(d - back - boost * 2)); lx = X(d + 13); base.lerp(cp, force ? 1 : 1 - Math.exp(-dt * 9)); { const gap = base.distanceTo(cp); if (gap > 2.2) base.lerp(cp, 1 - 2.2 / gap); } cam.position.copy(base); look.set(mix(lx, bike.position.x, .4), H(d + 11) * .7 + H(d) * .3 + 2.1, -d - 12); orb += ((orbOn ? 1 : 0) - orb) * (force ? 1 : 1 - Math.exp(-dt * 5));
+    if (orb > .001) { // look around: orbit the nearest model, or the rider
+      if (d > 1038 && d < 1098) { fv.getWorldPosition(fxT); } else if (d > 982 && d < 1038) { core.getWorldPosition(fxT); } else { fxT.copy(bike.position); fxT.y += 1.1; }
+      fx.lerp(fxT, orb < .02 ? 1 : .15); dist += (distT - dist) * .2;
+      op.set(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)).multiplyScalar(dist).add(fx);
+      cam.position.lerp(op, orb); look.lerp(fx, orb);
+    }
+    cam.lookAt(look); cam.rotateZ(lean * .12 * (1 - orb)); sky.position.copy(cam.position);
+    const wide = W > 980; const tall = HH > W * 1.15; cam.setViewOffset(W, HH, (wide ? -side * W * .2 : 0) * (1 - orb), (wide ? 0 : HH * mix(mix(-.2, tall ? .3 : .1, ss(24, 50, d)), -.16, ss(1205, 1236, d))) * (1 - orb), W, HH);
     renderer.render(scene, cam);
     if (!force) { // step resolution down on slow machines
       if (dt > .034) slow++; else slow = Math.max(0, slow - .5); if (slow > 50) { slow = 0; if (dpr > .8) { dpr = Math.max(.8, dpr * .75); size(); } else if (!thin) { thin = true; qg.setDrawRange(0, 60000); if (opt.onThin) opt.onThin(); } }
@@ -267,7 +275,10 @@ export function start(canvas, opt = {}) {
   }
   if (!opt.shot) requestAnimationFrame(frame);
   return {
-    go(x) { target = clamp(x, 0, END); }, side(s) { sideT = s; }, approve(v) { approved = v ? 1 : 0; gateSign.material.map = v ? okT : waitT; }, get d() { return d; },
+    go(x) { target = clamp(x, 0, END); },
+    look(on) { orbOn = !!on; if (on) { const m = d > 982 && d < 1098; yaw = 0; pitch = m ? .18 : .3; distT = dist = m ? 13 : 6.5; } },
+    orbit(dx, dy) { yaw -= dx * .008; pitch = clamp(pitch + dy * .006, -.15, 1.35); },
+    zoom(f) { distT = clamp(distT * f, 3.5, 40); }, side(s) { sideT = s; }, approve(v) { approved = v ? 1 : 0; gateSign.material.map = v ? okT : waitT; }, get d() { return d; },
     pause(p) { if (p) running = false; else if (!running) { running = true; last = performance.now(); requestAnimationFrame(frame); } },
     still(x, s = 1) { target = d = x; side = sideT = s; t = 14; for (let i = 0; i < 4; i++) frame(i * 16, true); },
     renderer
